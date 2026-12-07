@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invitación a la Promoción 2026</title>
+<meta name="description" content="Estás invitado a celebrar mi promoción.">
+<meta property="og:title" content="Estás invitado a mi promoción">
+<meta property="og:description" content="Acompáñame a celebrar este gran día.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#101b3a; --ink2:#1b2a57; --paper:#f7f8fc; --brass:#c9a227; --sky:#9dbfe3; --text:#1c2340;
+  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.6;-webkit-text-size-adjust:100%}
+.hero{background:radial-gradient(120% 80% at 50% 0%,var(--ink2),var(--ink));color:#fff;text-align:center;
+  padding:calc(56px + env(safe-area-inset-top,0px)) 24px 72px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--paper);
+  clip-path:polygon(0 100%,100% 100%,100% 0,50% 70%,0 0)}
+.cap{width:84px;height:auto;margin:0 auto 20px;display:block}
+.school{font-size:.95rem;letter-spacing:.04em;color:var(--sky);max-width:30ch;margin:0 auto}
+.promo{font-family:var(--serif);font-weight:400;font-style:italic;font-size:1.35rem;margin-top:28px;color:#dfe7f5}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,12vw,5rem);line-height:1.05;margin:10px auto 0;max-width:12ch;color:var(--brass)}
+.lead{max-width:34ch;margin:22px auto 0;color:#e6ecf8;font-size:1.05rem}
+main{max-width:560px;margin:0 auto;padding:36px 22px calc(48px + env(safe-area-inset-bottom,0px))}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;margin-bottom:36px}
+.count div{background:#fff;border:1px solid #dde3f1;border-radius:14px;padding:14px 4px}
+.count b{display:block;font-family:var(--serif);font-size:1.8rem;color:var(--ink)}
+.count span{font-size:.8rem;color:#5b6486}
+.info{display:grid;gap:18px;margin-bottom:32px}
+.row{display:flex;gap:16px;align-items:flex-start;padding-bottom:18px;border-bottom:1px solid #dde3f1}
+.row:last-child{border-bottom:0}
+.ico{flex:0 0 44px;height:44px;border-radius:50%;background:var(--ink);color:var(--brass);display:grid;place-items:center}
+.ico svg{width:22px;height:22px}
+.row h2{font-family:var(--serif);font-size:1.15rem;color:var(--ink)}
+.row p{color:#4a5272}
+.btns{display:grid;gap:12px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:15px 18px;border-radius:999px;
+  border:2px solid var(--ink);color:var(--ink);background:transparent;font-size:1rem;font-family:inherit;cursor:pointer}
+.btn.main{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.main:hover{background:#b8921c;border-color:#b8921c;color:var(--ink)}
+.note{text-align:center;font-family:var(--serif);font-style:italic;color:#4a5272;margin-top:40px;font-size:1.1rem}
+footer{text-align:center;font-size:.85rem;color:#6b7392;padding-bottom:32px}
+@media (prefers-reduced-motion:no-preference){
+  .cap{animation:pop .9s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes pop{from{opacity:0;transform:translateY(-14px) rotate(-8deg)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="cap" viewBox="0 0 100 80" aria-hidden="true">
+    <polygon points="50,8 96,30 50,52 4,30" fill="#c9a227"/>
+    <path d="M24 42v14c0 6 12 12 26 12s26-6 26-12V42L50 56z" fill="#e3bf4a"/>
+    <path d="M90 33v26" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="90" cy="63" r="4" fill="#c9a227"/>
+  </svg>
+  <p class="school" id="school"></p>
+  <p class="promo">Promoción <span id="year"></span></p>
+  <h1 id="name"></h1>
+  <p class="lead" id="lead"></p>
+</header>
+
+<main>
+  <div class="count" id="count" aria-label="Cuenta regresiva"></div>
+
+  <section class="info">
+    <div class="row">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
+      <div><h2>Fecha</h2><p id="date"></p></div>
+    </div>
+    <div class="row">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div><h2>Hora</h2><p id="time"></p></div>
+    </div>
+    <div class="row">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <div><h2 id="placeName"></h2><p id="address"></p></div>
+    </div>
+  </section>
+
+  <div class="btns">
+    <a class="btn main" id="rsvp" target="_blank" rel="noopener">Confirmar asistencia por WhatsApp</a>
+    <a class="btn" id="map" target="_blank" rel="noopener">Ver cómo llegar</a>
+    <button class="btn" id="cal" type="button">Agregar al calendario</button>
+  </div>
+
+  <p class="note" id="msg"></p>
+</main>
+
+<footer>Con cariño, <span id="foot"></span></footer>
+
+<script>
+/* ===== EDITA SOLO ESTA PARTE ===== */
+const INV = {
+  school:    "Nombre de tu colegio",
+  name:      "Nombre del graduado",
+  year:      2026,
+  lead:      "Con alegría te invito a compartir el día en que cerramos esta etapa.",
+  dateISO:   "2026-12-19T19:00",          // año-mes-díaTHH:MM (hora local)
+  durationH: 4,
+  placeName: "Nombre del salón o lugar",
+  address:   "Calle y número, Ciudad",
+  mapsQuery: "Nombre del salón, Calle y número, Ciudad", // lo que se busca en Google Maps
+  whatsapp:  "59100000000",               // código de país + número, sin + ni espacios
+  message:   "Tu presencia hará este día aún más especial."
+};
+/* ================================== */
+
+const $ = id => document.getElementById(id);
+const start = new Date(INV.dateISO);
+const fmt = (o) => start.toLocaleString("es-BO", o);
+
+$("school").textContent = INV.school;
+$("year").textContent = INV.year;
+$("name").textContent = INV.name;
+$("lead").textContent = INV.lead;
+$("placeName").textContent = INV.placeName;
+$("address").textContent = INV.address;
+$("msg").textContent = "“" + INV.message + "”";
+$("foot").textContent = INV.name;
+$("date").textContent = fmt({weekday:"long",day:"numeric",month:"long",year:"numeric"}).replace(/^./,c=>c.toUpperCase());
+$("time").textContent = fmt({hour:"numeric",minute:"2-digit",hour12:true});
+document.title = "Promoción " + INV.year + " · " + INV.name;
+
+$("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(INV.mapsQuery);
+$("rsvp").href = "https://wa.me/" + INV.whatsapp + "?text=" +
+  encodeURIComponent("¡Hola! Confirmo mi asistencia a la promoción de " + INV.name + ". Seremos: ");
+
+/* Cuenta regresiva */
+function tick(){
+  const box = $("count");
+  let ms = start - new Date();
+  if (ms <= 0){ box.innerHTML = '<div style="grid-column:1/-1"><b>¡Es hoy!</b></div>'; return; }
+  const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5%24), m = Math.floor(ms/6e4%60), s = Math.floor(ms/1e3%60);
+  box.innerHTML = [[d,"días"],[h,"horas"],[m,"min"],[s,"seg"]]
+    .map(([v,l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+}
+tick(); setInterval(tick, 1000);
+
+/* Archivo de calendario (.ics) */
+$("cal").addEventListener("click", () => {
+  const z = n => String(n).padStart(2,"0");
+  const f = d => d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+"T"+z(d.getHours())+z(d.getMinutes())+"00";
+  const end = new Date(start.getTime() + INV.durationH*36e5);
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT",
+    "SUMMARY:Promoción " + INV.year + " - " + INV.name,
+    "DTSTART:" + f(start), "DTEND:" + f(end),
+    "LOCATION:" + INV.placeName + ", " + INV.address,
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download = "promocion.ics";
+  a.click();
+});
+</script>
+</body>
+</html>
